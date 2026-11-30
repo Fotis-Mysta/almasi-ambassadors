@@ -140,6 +140,9 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
 .rank b { text-align: right; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
 .rank .row:hover i { background: var(--orange); }
 .note { margin: 0; font-size: .82em; color: var(--muted); }
+.asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(10px, 2.4vh, 22px); counter-reset: ask; }
+.asks li { counter-increment: ask; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 2vw, 28px); align-items: center; background: var(--pale); border-radius: 14px; padding: clamp(12px, 2.6vh, 24px) clamp(14px, 2.2vw, 30px); font-size: clamp(1.15rem, 2.35vw, 1.95rem); font-weight: 500; line-height: 1.25; }
+.asks li::before { content: counter(ask); width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--orange); font-weight: 700; display: grid; place-items: center; }
 /* nav */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gut); background: #fff; border-top: 1px solid var(--rule); z-index: 6; }
 .nav .name { font-weight: 600; font-size: .88em; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -361,14 +364,24 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
       <p>Next, in 2027: the learning path and a second round of local events.</p>
     </div>
   </section>
-
-</main>
+    <section class="slide" aria-roledescription="slide" aria-label="Three questions to reflect on">
+      <header class="band"><h2>Three questions to reflect on</h2></header>
+      <div class="inner">
+        <p class="sub">Looking back on 2026 and ahead to 2027</p>
+        <ol class="asks">
+          <li>What worked well for you as an ambassador this year?</li>
+          <li>What made it difficult to be active?</li>
+          <li>What one thing from ALMASI would help you most in 2027?</li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
 <nav class="nav" aria-label="Slides">
   <span class="name">ALMASI Ambassadors Programme</span>
   <span class="ctl">
     <button type="button" id="prev" aria-label="Previous slide">Previous</button>
-    <span class="count" id="count" aria-live="polite">1 / 12</span>
+    <span class="count" id="count" aria-live="polite">1 / 13</span>
     <button type="button" id="next" aria-label="Next slide">Next</button>
   </span>
 </nav>
