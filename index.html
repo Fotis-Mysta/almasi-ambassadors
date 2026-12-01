@@ -143,6 +143,36 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
 .asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(10px, 2.4vh, 22px); counter-reset: ask; }
 .asks li { counter-increment: ask; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 2vw, 28px); align-items: center; background: var(--pale); border-radius: 14px; padding: clamp(12px, 2.6vh, 24px) clamp(14px, 2.2vw, 30px); font-size: clamp(1.15rem, 2.35vw, 1.95rem); font-weight: 500; line-height: 1.25; }
 .asks li::before { content: counter(ask); width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--orange); font-weight: 700; display: grid; place-items: center; }
+.years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); align-items: stretch; }
+.year { --c: var(--blue); --ct: var(--blue); --tint: var(--pale); min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.7vh, 15px); background: #fff; border: 1px solid var(--rule); border-top: 7px solid var(--c); border-radius: 14px; padding: clamp(12px, 2.2vh, 20px) clamp(14px, 1.8vw, 24px) clamp(14px, 2.4vh, 22px); }
+.year.y27 { --c: #00a078; --ct: #00875f; --tint: #e3f4ee; }
+.year p, .year h3 { margin: 0; }
+.year .yr { display: flex; align-items: baseline; gap: .7rem; }
+.year .yr b { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 700; line-height: 1; color: var(--ct); }
+.year .yr span { font-weight: 600; color: var(--ct); }
+.year h3 { font-size: 1.12em; font-weight: 600; }
+.year .when2 { font-size: .9em; color: var(--muted); font-style: italic; }
+.year .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.year .figs div { background: var(--tint); padding: .5rem .8rem .65rem; }
+.year .figs dd { color: var(--ct); font-size: clamp(1.7rem, 3.1vw, 2.5rem); }
+.pts2 { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+.pts2 li { position: relative; padding-left: 1.15rem; }
+.pts2 li::before { content: ""; position: absolute; left: 0; top: .52em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
+@media (max-width: 899px) { .years { grid-template-columns: minmax(0, 1fr); } }
+.c-blue { --c: #365da9; --ct: #365da9; --tint: #eaf0f9; --on: #fff; }
+.c-cyan { --c: #00a9dc; --ct: #007fa8; --tint: #e0f4fb; --on: #1a1a1a; }
+.c-orange { --c: #f9a01a; --ct: #b25e00; --tint: #fef1db; --on: #1a1a1a; }
+.c-green { --c: #00875f; --ct: #00875f; --tint: #e3f4ee; --on: #fff; }
+.slide.pc .band { box-shadow: inset 0 -6px 0 var(--c); }
+.slide.pc .figs div, .slide.pc .steps li, .slide.pc .chips li { background: var(--tint); }
+.slide.pc .figs dd, .slide.pc .block h3, .slide.pc .steps .when { color: var(--ct); }
+.slide.pc .steps li::before { background: var(--c); color: var(--on); }
+.ms.pc .dot { background: var(--c); color: var(--on); }
+.ms.pc .when { color: var(--ct); }
+.ms.pc.next .dot { background: #fff; border-color: var(--c); color: var(--ct); }
+.asks li.pc { background: var(--tint); }
+.asks li.pc::before { background: var(--c); color: var(--on); }
+.nav::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: linear-gradient(90deg, #365da9 0 25%, #00a9dc 25% 50%, #00a078 50% 75%, #f9a01a 75% 100%); }
 /* nav */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gut); background: #fff; border-top: 1px solid var(--rule); z-index: 6; }
 .nav .name { font-weight: 600; font-size: .88em; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -176,11 +206,10 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
       <h1>Milestones from the open call to the end of the first year</h1>
       <p class="facts">November 2025 to 2027<span>|</span>Status at 30 November 2026</p>
       <p class="lede">How the programme was set up, who joined, and what the ambassadors have done so far.</p>
-      <dl class="cards"><div><dt>expressions of interest</dt><dd>155</dd></div><div><dt>confirmed ambassadors</dt><dd>114</dd></div><div><dt>local events held</dt><dd>5</dd></div></dl>
-    </div>
+      </div>
   </section>
 
-  <section class="slide" aria-roledescription="slide" aria-label="Milestones">
+    <section class="slide" aria-roledescription="slide" aria-label="Milestones">
     <header class="band"><h2>Milestones</h2></header>
     <div class="inner">
       <div class="tools"><p class="sub">November 2025 to 2027</p><div class="switch" role="group" aria-label="Timeline direction">
@@ -188,62 +217,37 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
           <button type="button" id="o-v" data-o="v" aria-pressed="false">Vertical</button>
         </div></div>
       <div class="tl-wrap"><ol class="tl" id="tl" data-orient="h">
-        <li class="ms up"><span class="dot"></span><div class="card"><p class="when">17 Nov 2025</p><p class="what"><button type="button" class="jump" data-go="2">Applications open</button></p><p class="stat">Open call for expressions of interest</p></div></li>
-        <li class="ms down"><span class="dot"></span><div class="card"><p class="when">15 Jan 2026</p><p class="what"><button type="button" class="jump" data-go="3">Applications close</button></p><p class="stat"><b>155</b> expressions of interest from more than <b>30</b> countries</p></div></li>
-        <li class="ms up"><span class="dot"></span><div class="card"><p class="when">March 2026</p><p class="what"><button type="button" class="jump" data-go="5">Launch</button></p><p class="stat"><b>7</b> online sessions, <b>61</b> ambassadors, <b>4</b> languages</p></div></li>
-        <li class="ms down"><span class="dot"></span><div class="card"><p class="when">25 Jun 2026</p><p class="what"><button type="button" class="jump" data-go="6">General Assembly</button></p><p class="stat">Ambassadors invited as observers</p></div></li>
-        <li class="ms up"><span class="dot"></span><div class="card"><p class="when">Jul to Aug 2026</p><p class="what"><button type="button" class="jump" data-go="7">Call for local events</button></p><p class="stat"><b>17</b> proposals from ambassadors</p></div></li>
-        <li class="ms down"><span class="dot"></span><div class="card"><p class="when">Aug to Oct 2026</p><p class="what"><button type="button" class="jump" data-go="8">First local events</button></p><p class="stat"><b>5</b> events held in <b>5</b> countries</p></div></li>
-        <li class="ms up"><span class="dot"></span><div class="card"><p class="when">Nov to Dec 2026</p><p class="what"><button type="button" class="jump" data-go="9">End-of-year meet-ups</button></p><p class="stat"><b>4</b> sessions for <b>31</b> ambassadors</p></div></li>
-        <li class="ms down next"><span class="dot"></span><div class="card"><p class="when">2027 <span class="soon">upcoming</span></p><p class="what"><button type="button" class="jump" data-go="10">Learning path</button></p><p class="stat"><b>4</b> sessions, built with the ambassadors</p></div></li>
+        <li class="ms pc c-blue up"><span class="dot"></span><div class="card"><p class="when">17 Nov 2025</p><p class="what"><button type="button" class="jump" data-go="2">Applications open</button></p><p class="stat">Open call for expressions of interest</p></div></li>
+        <li class="ms pc c-blue down"><span class="dot"></span><div class="card"><p class="when">15 Jan 2026</p><p class="what"><button type="button" class="jump" data-go="2">Applications close</button></p><p class="stat">Far more interest than planned</p></div></li>
+        <li class="ms pc c-cyan up"><span class="dot"></span><div class="card"><p class="when">March 2026</p><p class="what"><button type="button" class="jump" data-go="4">Launch</button></p><p class="stat">Online sessions introduce the programme</p></div></li>
+        <li class="ms pc c-cyan down"><span class="dot"></span><div class="card"><p class="when">25 Jun 2026</p><p class="what"><button type="button" class="jump" data-go="4">General Assembly</button></p><p class="stat">Ambassadors invited as observers</p></div></li>
+        <li class="ms pc c-orange up"><span class="dot"></span><div class="card"><p class="when">Jul to Aug 2026</p><p class="what"><button type="button" class="jump" data-go="5">Call for local events</button></p><p class="stat">Ambassadors propose their own events</p></div></li>
+        <li class="ms pc c-orange down"><span class="dot"></span><div class="card"><p class="when">Aug to Oct 2026</p><p class="what"><button type="button" class="jump" data-go="5">First local events</button></p><p class="stat">Workshops, seminars and a lecture</p></div></li>
+        <li class="ms pc c-blue up"><span class="dot"></span><div class="card"><p class="when">Nov to Dec 2026</p><p class="what"><button type="button" class="jump" data-go="6">End-of-year meet-ups</button></p><p class="stat">Looking back, and ahead to 2027</p></div></li>
+        <li class="ms pc c-green down next"><span class="dot"></span><div class="card"><p class="when">2027 <span class="soon">upcoming</span></p><p class="what"><button type="button" class="jump" data-go="6">Learning path</button></p><p class="stat">Built with the ambassadors</p></div></li>
       </ol></div>
     </div>
   </section>
 
-  <section class="slide" aria-roledescription="slide" aria-label="Applications open">
-    <header class="band"><h2>Applications open</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 1 of 8 · 17 November 2025</p>
-      <div class="split">
-        <div class="say">
-          <p>The programme opened with a public call for people willing to speak up for Diamond Open Access in their own communities.</p><p>It was open to researchers, librarians, research support staff and journal editors. Taking part is voluntary and fully online.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>months open</dt><dd>2</dd></div><div><dt>places first planned</dt><dd>20-30</dd></div><div><dt>groups invited</dt><dd>4</dd></div></dl><div class="block"><h3>How the call worked</h3><ol class="steps"><li><span class="when">Format</span><span>An expression of interest, with no competitive selection</span></li><li><span class="when">Commitment</span><span>Voluntary, online, no travel</span></li><li><span class="when">Focus</span><span>The project's three regions: Africa, Europe and Latin America</span></li></ol></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="Applications close">
-    <header class="band"><h2>Applications close</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 2 of 8 · 15 January 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>The call drew far more interest than the 20 to 30 places first planned.</p><p>Every applicant was asked to confirm. Everyone who did became an ambassador.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>expressions of interest</dt><dd>155</dd></div><div><dt>countries</dt><dd>30+</dd></div><div><dt>confirmed ambassadors</dt><dd>114</dd></div></dl><div class="regions">
-            <h3>Expressions of interest by region</h3>
-            <div class="stack" role="img" aria-label="Africa 117, Asia and Middle East 16, Latin America 12, Europe 10">
-              <i class="r1" style="flex: 117"></i><i class="r2" style="flex: 16"></i><i class="r3" style="flex: 12"></i><i class="r4" style="flex: 10"></i>
-            </div>
-            <ul class="legend">
-              <li><i class="r1"></i>Africa <b>117</b></li>
-              <li><i class="r2"></i>Asia and Middle East <b>16</b></li>
-              <li><i class="r3"></i>Latin America <b>12</b></li>
-              <li><i class="r4"></i>Europe <b>10</b></li>
-            </ul>
+    <section class="slide pc c-blue" aria-roledescription="slide" aria-label="The call for ambassadors">
+      <header class="band"><h2>The call for ambassadors</h2></header>
+      <div class="inner">
+        <p class="sub">17 November 2025 to 15 January 2026</p>
+        <div class="split">
+          <div class="say">
+            <p>The programme opened with a public call for people willing to speak up for Diamond Open Access in their own communities: researchers, librarians, research support staff and journal editors.</p><p>The call drew far more interest than planned. Every applicant was asked to confirm, and everyone who did became an ambassador.</p>
+          </div>
+          <div>
+            <dl class="figs"><div><dt>places first planned</dt><dd style="white-space:nowrap;font-size:clamp(1.6rem,3.1vw,2.5rem)">20-30</dd></div><div><dt>expressions of interest</dt><dd>155</dd></div><div><dt>months open</dt><dd>2</dd></div></dl><div class="block"><h3>How the call worked</h3><ol class="steps"><li><span class="when">Format</span><span>An expression of interest, with no competitive selection</span></li><li><span class="when">Commitment</span><span>Voluntary, online, no travel</span></li><li><span class="when">Focus</span><span>The project's three regions: Africa, Europe and Latin America</span></li></ol></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="slide" aria-roledescription="slide" aria-label="Where the ambassadors are based">
+    <section class="slide pc c-blue" aria-roledescription="slide" aria-label="Where the ambassadors are based">
       <header class="band"><h2>Where the ambassadors are based</h2></header>
       <div class="inner">
-        <p class="sub">114 confirmed ambassadors, by country</p>
+        <p class="sub">Confirmed ambassadors, by country</p>
         <div class="mapsplit">
           <div class="mapbox" id="mapbox">
             <svg class="map" viewBox="0 0 1000 513" role="group" aria-label="World map with one dot for each country, sized by the number of ambassadors. Largest groups: Nigeria 14, Ghana 13, Egypt 7, Algeria 6, Ethiopia 5, Zimbabwe 5.">
@@ -266,112 +270,70 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
               <div class="row" data-c="Ethiopia"><span>Ethiopia</span><i style="--w:35.7%"></i><b>5</b></div>
               <div class="row" data-c="Zimbabwe"><span>Zimbabwe</span><i style="--w:35.7%"></i><b>5</b></div>
             </div>
-            <p>89 of the 114 are based in Africa. The others are in Asia and the Middle East (10), Latin America (8) and Europe (7).</p>
+            <p>89 are based in Africa. The others are in Asia and the Middle East (10), Latin America (8) and Europe (7).</p>
           </div>
         </div>
       </div>
     </section>
 
-  <section class="slide" aria-roledescription="slide" aria-label="Launch">
-    <header class="band"><h2>Launch</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 3 of 8 · 9 to 31 March 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>Seven online sessions introduced the programme, the ambassador's role and the Code of Conduct.</p><p>Sessions ran in English, with breakout rooms in French, Spanish and Portuguese. A mailing list followed in April and an Information Pack in May.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>online sessions</dt><dd>7</dd></div><div><dt>ambassadors took part</dt><dd>61</dd></div><div><dt>languages</dt><dd>4</dd></div></dl><div class="block"><h3>From call to launch</h3><div class="bars"><div class="row"><span>Expressions of interest</span><i style="--w: 100.0%"></i><b>155</b></div><div class="row"><span>Confirmed ambassadors</span><i style="--w: 73.5%"></i><b>114</b></div><div class="row"><span>At a launch session</span><i style="--w: 39.4%"></i><b>61</b></div></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="General Assembly">
-    <header class="band"><h2>General Assembly</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 4 of 8 · 25 June 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>As promised at the launch, ambassadors were invited to observe the project's General Assembly.</p><p>It was a chance to see the project's progress first-hand.</p>
-        </div>
-        <div>
-          <div class="block"><h3>How it ran</h3><ol class="steps"><li><span class="when">12 Jun 2026</span><span>Invitation sent to all ambassadors</span></li><li><span class="when">16 Jun 2026</span><span>Agenda shared</span></li><li><span class="when">25 Jun 2026</span><span>General Assembly, with ambassadors as observers</span></li><li><span class="when">6 Jul 2026</span><span>Recording and slides shared</span></li></ol></div>
+    <section class="slide pc c-cyan" aria-roledescription="slide" aria-label="Launch and General Assembly">
+      <header class="band"><h2>Launch and General Assembly</h2></header>
+      <div class="inner">
+        <p class="sub">March to July 2026</p>
+        <div class="split">
+          <div class="say">
+            <p>Online sessions in March introduced the programme, the ambassador's role and the Code of Conduct. They ran in English, with breakout rooms in French, Spanish and Portuguese.</p><p>As promised at the launch, ambassadors were then invited to observe the project's General Assembly and see its progress first-hand.</p>
+          </div>
+          <div>
+            <dl class="figs"><div><dt>launch sessions</dt><dd>7</dd></div><div><dt>ambassadors took part</dt><dd>61</dd></div><div><dt>languages</dt><dd>4</dd></div></dl><div class="block"><h3>What followed</h3><ol class="steps"><li><span class="when">April 2026</span><span>Mailing list for ambassadors</span></li><li><span class="when">May 2026</span><span>Information Pack</span></li><li><span class="when">25 Jun 2026</span><span>General Assembly, with ambassadors as observers</span></li><li><span class="when">6 Jul 2026</span><span>Recording and slides shared</span></li></ol></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="Call for local events">
-    <header class="band"><h2>Call for local events</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 5 of 8 · 6 July to 28 August 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>The first shared activity of the programme. Ambassadors proposed events in their own institutions and networks, using a planning form.</p><p>ALMASI supports these events in kind, with speakers, slides and promotion. It provides no funding.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>proposals</dt><dd>17</dd></div><div><dt>continents</dt><dd>4</dd></div></dl><div class="block"><h3>How it ran</h3><ol class="steps"><li><span class="when">6 Jul 2026</span><span>Call opens</span></li><li><span class="when">22 Jul 2026</span><span>Co-working session on the planning form</span></li><li><span class="when">28 Aug 2026</span><span>Call closes</span></li></ol></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="First local events">
-    <header class="band"><h2>First local events</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 6 of 8 · August to October 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>Ambassadors ran the first five events: workshops, seminars and an Open Access Week lecture, in three languages.</p><p>ALMASI contributed slide decks to three of them. Four more events are planned for 2027.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>events held</dt><dd>5</dd></div><div><dt>countries</dt><dd>5</dd></div><div><dt>more planned for 2027</dt><dd>4</dd></div></dl><div class="block"><h3>Where</h3><ul class="chips"><li>Nigeria</li><li>Benin</li><li>Ethiopia</li><li>Poland</li><li>Zimbabwe</li></ul></div>
+    </section>
+
+    <section class="slide pc c-orange" aria-roledescription="slide" aria-label="Local events">
+      <header class="band"><h2>Local events</h2></header>
+      <div class="inner">
+        <p class="sub">Call from 6 July to 28 August 2026 · first events from August to October</p>
+        <div class="split">
+          <div class="say">
+            <p>The first shared activity of the programme. Ambassadors proposed events in their own institutions and networks. ALMASI supports them in kind, with speakers, slides and promotion, and provides no funding.</p><p>The first events were workshops, seminars and an Open Access Week lecture, in three languages.</p>
+          </div>
+          <div>
+            <dl class="figs"><div><dt>proposals</dt><dd>17</dd></div><div><dt>events held</dt><dd>5</dd></div><div><dt>more planned for 2027</dt><dd>4</dd></div></dl><div class="block"><h3>Where the first events took place</h3><ul class="chips"><li>Nigeria</li><li>Benin</li><li>Ethiopia</li><li>Poland</li><li>Zimbabwe</li></ul></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="End-of-year meet-ups">
-    <header class="band"><h2>End-of-year meet-ups</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 7 of 8 · 30 November to 4 December 2026</p>
-      <div class="split">
-        <div class="say">
-          <p>Four small-group sessions close the first year.</p><p>Ambassadors look back on 2026, share what worked in their local activities, and say what support they need in 2027.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>sessions</dt><dd>4</dd></div><div><dt>ambassadors signed up</dt><dd>31</dd></div><div><dt>minutes each</dt><dd>60</dd></div></dl>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="Learning path">
-    <header class="band"><h2>Learning path</h2></header>
-    <div class="inner">
-      <p class="sub">Milestone 8 of 8 · Planned for 2027</p>
-      <div class="split">
-        <div class="say">
-          <p>A learning path for ambassadors only. They help build it from existing courses on the European Diamond Capacity Hub training platform. A certificate on completion is planned.</p><p>The plan is to close with a public webinar where ambassadors share what they learned.</p>
-        </div>
-        <div>
-          <dl class="figs"><div><dt>sessions</dt><dd>4</dd></div><div><dt>months between sessions, roughly</dt><dd>2</dd></div></dl><div class="block"><h3>The four sessions</h3><ol class="steps"><li><span class="when">Session 1</span><span>Opening workshop: the platform, then building the path together</span></li><li><span class="when">Session 2</span><span>Initial session</span></li><li><span class="when">Session 3</span><span>Mid-point session</span></li><li><span class="when">Session 4</span><span>Closing session</span></li></ol></div>
+    </section>
+
+    <section class="slide" aria-roledescription="slide" aria-label="End of year and what comes next">
+      <header class="band"><h2>End of year and what comes next</h2></header>
+      <div class="inner">
+        <div class="years">
+          <div class="year y26">
+            <p class="yr"><b>2026</b><span>Closing the year</span></p>
+            <div><h3>End-of-year meet-ups</h3><p class="when2">30 November to 4 December</p></div>
+            <dl class="figs"><div><dt>small-group meet-ups</dt><dd>4</dd></div><div><dt>ambassadors signed up</dt><dd>31</dd></div></dl>
+            <ul class="pts2"><li>Look back on the first year</li><li>Share what worked in local activities</li><li>Say what support is needed next</li></ul>
+          </div>
+          <div class="year y27">
+            <p class="yr"><b>2027</b><span>What comes next</span></p>
+            <div><h3>Learning path for ambassadors</h3><p class="when2">Planned, on the European Diamond Capacity Hub training platform</p></div>
+            <dl class="figs"><div><dt>sessions</dt><dd>4</dd></div><div><dt>months between sessions, roughly</dt><dd>2</dd></div></dl>
+            <ul class="pts2"><li>Ambassadors help build it from existing courses</li><li>A certificate on completion is planned</li><li>A closing public webinar to share what they learned</li><li>A second round of local events will follow</li></ul>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section class="slide" aria-roledescription="slide" aria-label="Year one in numbers">
-    <header class="band"><h2>Year one in numbers</h2></header>
-    <div class="inner wide">
-      <p class="sub">November 2025 to December 2026</p>
-      <dl class="figs"><div><dt>expressions of interest</dt><dd>155</dd></div><div><dt>confirmed ambassadors</dt><dd>114</dd></div><div><dt>at a launch session</dt><dd>61</dd></div><div><dt>local event proposals</dt><dd>17</dd></div><div><dt>local events held</dt><dd>5</dd></div><div><dt>signed up for the end-of-year meet-ups</dt><dd>31</dd></div></dl>
-      <p>Next, in 2027: the learning path and a second round of local events.</p>
-    </div>
-  </section>
+    </section>
+
     <section class="slide" aria-roledescription="slide" aria-label="Three questions to reflect on">
       <header class="band"><h2>Three questions to reflect on</h2></header>
       <div class="inner">
         <p class="sub">Looking back on 2026 and ahead to 2027</p>
         <ol class="asks">
-          <li>What worked well for you as an ambassador this year?</li>
-          <li>What made it difficult to be active?</li>
-          <li>What one thing from ALMASI would help you most in 2027?</li>
+          <li class="pc c-blue">What worked well for you as an ambassador this year?</li>
+          <li class="pc c-blue">What made it difficult to be active?</li>
+          <li class="pc c-green">What one thing from ALMASI would help you most in 2027?</li>
         </ol>
       </div>
     </section>
@@ -381,7 +343,7 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
   <span class="name">ALMASI Ambassadors Programme</span>
   <span class="ctl">
     <button type="button" id="prev" aria-label="Previous slide">Previous</button>
-    <span class="count" id="count" aria-live="polite">1 / 13</span>
+    <span class="count" id="count" aria-live="polite">1 / 8</span>
     <button type="button" id="next" aria-label="Next slide">Next</button>
   </span>
 </nav>
