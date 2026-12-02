@@ -173,6 +173,8 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
 .asks li.pc { background: var(--tint); }
 .asks li.pc::before { background: var(--c); color: var(--on); }
 .nav::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: linear-gradient(90deg, #365da9 0 25%, #00a9dc 25% 50%, #00a078 50% 75%, #f9a01a 75% 100%); }
+.asks.four { gap: clamp(8px, 2vh, 16px); }
+.asks.four li { font-size: clamp(1rem, 1.75vw, 1.5rem); padding: clamp(10px, 2vh, 18px) clamp(14px, 2.2vw, 30px); }
 /* nav */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gut); background: #fff; border-top: 1px solid var(--rule); z-index: 6; }
 .nav .name { font-weight: 600; font-size: .88em; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -326,6 +328,19 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
       </div>
     </section>
 
+    <section class="slide" aria-roledescription="slide" aria-label="What we have heard so far">
+      <header class="band"><h2>What we have heard so far</h2></header>
+      <div class="inner">
+        <p class="sub">From the first two meet-ups, 30 November and 1 December 2026</p>
+        <ol class="asks four">
+          <li class="pc c-blue">The programme is valued and ambassadors have been active, each in their own way.</li>
+          <li class="pc c-cyan">The main obstacles are: time, language, infrastructure and cost.</li>
+          <li class="pc c-orange">There is still confusion about what Diamond means, and a prestige problem among researchers.</li>
+          <li class="pc c-green">Ambassadors want to work more with each other, not only with the project.</li>
+        </ol>
+      </div>
+    </section>
+
     <section class="slide" aria-roledescription="slide" aria-label="Three questions to reflect on">
       <header class="band"><h2>Three questions to reflect on</h2></header>
       <div class="inner">
@@ -343,7 +358,7 @@ button:focus-visible, .deck:focus-visible { outline: 3px solid var(--orange); ou
   <span class="name">ALMASI Ambassadors Programme</span>
   <span class="ctl">
     <button type="button" id="prev" aria-label="Previous slide">Previous</button>
-    <span class="count" id="count" aria-live="polite">1 / 8</span>
+    <span class="count" id="count" aria-live="polite">1 / 9</span>
     <button type="button" id="next" aria-label="Next slide">Next</button>
   </span>
 </nav>
